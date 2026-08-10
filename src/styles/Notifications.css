@@ -1,0 +1,118 @@
+/* Notifications page */
+.notifications-page__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: 0 var(--space-6) var(--space-4);
+  flex-wrap: wrap;
+}
+
+.notifications-page__tabs {
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+  flex-wrap: nowrap;
+}
+
+.notifications-page__tab {
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--color-ink);
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.notifications-page__tab.is-active {
+  background: var(--gradient-brand);
+  color: white;
+  border-color: transparent;
+}
+
+.notifications-page__read-all {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-rose-hot);
+  white-space: nowrap;
+}
+
+.notifications-page__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-bottom: var(--space-6);
+}
+
+.notification-item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.85rem 1rem;
+  cursor: pointer;
+  animation: card-reveal 0.4s var(--ease-out) both;
+}
+
+.notification-item.is-unread {
+  border-left: 3px solid var(--color-rose-hot);
+}
+
+.notification-item__avatar img {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.notification-item__icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: rgba(255, 214, 229, 0.5);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  color: var(--color-rose-hot);
+}
+
+.notification-item__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.notification-item__body h3 {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-charcoal);
+}
+
+.notification-item__body p {
+  font-size: 0.75rem;
+  color: var(--color-gray);
+  margin-top: 0.15rem;
+}
+
+.notification-item__time {
+  font-size: 0.65rem;
+  color: var(--color-gray-light);
+  margin-top: 0.2rem;
+  display: block;
+}
+
+.notification-item__action {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--color-rose-hot);
+  white-space: nowrap;
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 214, 229, 0.4);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.notification-item__action:hover {
+  transform: translate3d(0, -2px, 0);
+}

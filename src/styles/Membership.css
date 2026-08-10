@@ -1,0 +1,1157 @@
+/* =========================
+   Membership Page
+   ========================= */
+
+.membership-page {
+  position: relative;
+  overflow: clip;
+  content-visibility: auto;
+  contain: layout paint;
+}
+
+.membership-page.is-in-view .membership-page__blob,
+.membership-page.is-in-view .membership-page__particle,
+.membership-page.is-in-view .membership-page__sparkle,
+.membership-page.is-in-view .pricing-card__shell {
+  animation-play-state: running;
+}
+
+.membership-page:not(.is-in-view) .membership-page__blob,
+.membership-page:not(.is-in-view) .membership-page__particle,
+.membership-page:not(.is-in-view) .membership-page__sparkle,
+.membership-page:not(.is-in-view) .pricing-card__shell {
+  animation-play-state: paused;
+}
+
+/* ---------- Background ---------- */
+.membership-page__bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.membership-page__blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(72px);
+  opacity: 0.48;
+  will-change: transform;
+  animation: blob-drift 32s var(--ease-soft) infinite;
+  animation-play-state: paused;
+}
+
+.membership-page__blob--1 {
+  width: min(50vw, 480px);
+  height: min(50vw, 480px);
+  top: -5%;
+  right: -5%;
+  background: radial-gradient(circle, #ffd6e5 0%, transparent 70%);
+}
+
+.membership-page__blob--2 {
+  width: min(42vw, 420px);
+  height: min(42vw, 420px);
+  top: 35%;
+  left: -8%;
+  background: radial-gradient(circle, #ffcbb8 0%, transparent 70%);
+  animation-duration: 38s;
+  animation-delay: -10s;
+}
+
+.membership-page__blob--3 {
+  width: min(30vw, 300px);
+  height: min(30vw, 300px);
+  bottom: 5%;
+  right: 20%;
+  background: radial-gradient(circle, #ffe8ef 0%, transparent 70%);
+  animation-duration: 28s;
+  animation-delay: -6s;
+}
+
+.membership-page__particles,
+.membership-page__sparkles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.membership-page__particle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 123, 165, 0.45);
+  animation: particle-drift linear infinite;
+  animation-play-state: paused;
+  will-change: transform, opacity;
+}
+
+.membership-page__sparkle {
+  position: absolute;
+  color: var(--color-rose);
+  animation: sparkle-pulse ease-in-out infinite;
+  animation-play-state: paused;
+  will-change: transform, opacity;
+}
+
+.membership-page__sparkle svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- Sections wrapper ---------- */
+.membership-page__content {
+  position: relative;
+  z-index: 1;
+}
+
+.membership-section {
+  width: var(--container);
+  margin-inline: auto;
+  padding: clamp(3.5rem, 7vw, 6rem) 0;
+}
+
+.membership-section--hero {
+  padding-top: clamp(2rem, 4vw, 3.5rem);
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+  text-align: center;
+}
+
+/* ---------- Hero ---------- */
+.membership-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+  max-width: 44rem;
+  margin-inline: auto;
+}
+
+.membership-hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 1rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(var(--blur-sm));
+  -webkit-backdrop-filter: blur(var(--blur-sm));
+  border: 1px solid rgba(255, 214, 229, 0.75);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-rose-hot);
+  box-shadow: 0 6px 20px rgba(255, 92, 138, 0.08);
+}
+
+.membership-hero__badge svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  fill: currentColor;
+}
+
+.membership-hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 1.8rem + 2.8vw, 4rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--color-charcoal);
+}
+
+.membership-hero__title-accent {
+  display: block;
+  font-style: italic;
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.membership-hero__desc {
+  font-size: var(--text-md);
+  line-height: 1.65;
+  color: var(--color-gray);
+  max-width: 40ch;
+}
+
+.membership-hero__savings {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-rose-hot);
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 214, 229, 0.45);
+  animation: fade-up 0.5s var(--ease-out);
+}
+
+/* ---------- Pricing toggle ---------- */
+.pricing-toggle {
+  display: inline-flex;
+  position: relative;
+  padding: 0.3rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(var(--blur-md));
+  -webkit-backdrop-filter: blur(var(--blur-md));
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 8px 28px rgba(255, 92, 138, 0.1);
+}
+
+.pricing-toggle__indicator {
+  position: absolute;
+  top: 0.3rem;
+  left: 0.3rem;
+  width: calc(50% - 0.3rem);
+  height: calc(100% - 0.6rem);
+  border-radius: var(--radius-pill);
+  background: var(--gradient-brand);
+  box-shadow: var(--shadow-btn);
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  will-change: transform;
+}
+
+.pricing-toggle.is-yearly .pricing-toggle__indicator {
+  transform: translate3d(100%, 0, 0);
+}
+
+.pricing-toggle__btn {
+  position: relative;
+  z-index: 1;
+  min-width: 7.5rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-gray);
+  background: transparent;
+  transition: color var(--duration-base) var(--ease-soft);
+}
+
+.pricing-toggle__btn.is-active {
+  color: var(--color-white);
+}
+
+.pricing-toggle__save {
+  display: inline-flex;
+  margin-left: 0.25rem;
+  padding: 0.15rem 0.45rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 92, 138, 0.15);
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--color-rose-hot);
+  letter-spacing: 0.02em;
+}
+
+.pricing-toggle__btn.is-active .pricing-toggle__save {
+  background: rgba(255, 255, 255, 0.25);
+  color: white;
+}
+
+/* ---------- Pricing section ---------- */
+.pricing-section {
+  scroll-margin-top: calc(var(--nav-height) + 1rem);
+}
+
+.pricing-section__note {
+  text-align: center;
+  margin-top: var(--space-6);
+  font-size: var(--text-xs);
+  color: var(--color-gray-light);
+}
+
+/* ---------- Pricing grid ---------- */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.75rem);
+  align-items: stretch;
+}
+
+/* ---------- Pricing card ---------- */
+.pricing-card {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0) scale(0.98);
+  transition:
+    opacity 0.55s var(--ease-out),
+    transform 0.55s var(--ease-out);
+  height: 100%;
+}
+
+.membership-page.is-revealed .pricing-card--0 { opacity: 1; transform: translate3d(0, 0, 0) scale(1); transition-delay: 0ms; }
+.membership-page.is-revealed .pricing-card--1 {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1.04);
+  transition-delay: 120ms;
+}
+
+@media (max-width: 960px) {
+  .membership-page.is-revealed .pricing-card--1 {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+.membership-page.is-revealed .pricing-card--2 { opacity: 1; transform: translate3d(0, 0, 0) scale(1); transition-delay: 240ms; }
+
+.pricing-card__tilt {
+  height: 100%;
+  transform-style: preserve-3d;
+  perspective: 1200px;
+}
+
+.pricing-card__tilt-inner {
+  height: 100%;
+  will-change: transform;
+  transition: transform 0.12s linear;
+}
+
+.pricing-card__shell {
+  position: relative;
+  height: 100%;
+  padding: 2px;
+  border-radius: 2.25rem;
+  background: var(--gradient-border);
+  box-shadow: var(--shadow-soft);
+  animation: pricing-float 7s var(--ease-soft) infinite;
+  animation-play-state: paused;
+  will-change: transform;
+  transition:
+    transform var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out);
+}
+
+.pricing-card__shell--d1 { animation-delay: -2s; }
+.pricing-card__shell--d2 { animation-delay: -4s; }
+
+.pricing-card--featured .pricing-card__shell {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 92, 138, 0.65),
+    rgba(255, 123, 165, 0.55),
+    rgba(255, 138, 101, 0.65),
+    rgba(255, 92, 138, 0.55)
+  );
+  background-size: 300% 300%;
+  animation:
+    pricing-float 7s var(--ease-soft) infinite,
+    gradient-shift 8s ease infinite;
+  animation-play-state: paused;
+}
+
+.membership-page.is-in-view .pricing-card--featured .pricing-card__shell {
+  animation-play-state: running;
+}
+
+.pricing-card__shine {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 60%
+  );
+  background-size: 200% 200%;
+  animation: glass-shimmer 5s ease-in-out infinite;
+  animation-play-state: paused;
+  mix-blend-mode: soft-light;
+  z-index: 2;
+}
+
+.membership-page.is-in-view .pricing-card__shine {
+  animation-play-state: running;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pricing-card:hover .pricing-card__shell {
+    transform: translate3d(0, -12px, 0) scale(1.03);
+    box-shadow: 0 32px 70px rgba(255, 92, 138, 0.22);
+  }
+
+  .pricing-card--featured:hover .pricing-card__shell {
+    box-shadow: 0 36px 80px rgba(255, 92, 138, 0.32);
+  }
+}
+
+.pricing-card__body {
+  position: relative;
+  height: 100%;
+  padding: clamp(1.75rem, 3vw, 2.25rem);
+  border-radius: calc(2.25rem - 2px);
+  background: rgba(255, 255, 255, 0.68);
+  backdrop-filter: blur(var(--blur-lg));
+  -webkit-backdrop-filter: blur(var(--blur-lg));
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.pricing-card--featured .pricing-card__body {
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.pricing-card__glow {
+  position: absolute;
+  inset: 10% 5% -5% 5%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 92, 138, 0.16) 0%, transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-base) var(--ease-soft);
+}
+
+.pricing-card--featured .pricing-card__glow {
+  opacity: 1;
+  animation: glow-breathe 5s ease-in-out infinite;
+  animation-play-state: paused;
+}
+
+.membership-page.is-in-view .pricing-card--featured .pricing-card__glow {
+  animation-play-state: running;
+}
+
+.premium-badge {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: var(--radius-pill);
+  background: var(--gradient-brand);
+  color: white;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  box-shadow: var(--shadow-btn);
+}
+
+.premium-badge svg {
+  width: 0.65rem;
+  height: 0.65rem;
+  fill: currentColor;
+}
+
+.pricing-card__name {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.2rem + 0.8vw, 1.85rem);
+  font-weight: 600;
+  color: var(--color-charcoal);
+  letter-spacing: -0.02em;
+}
+
+.pricing-card__tagline {
+  font-size: var(--text-sm);
+  color: var(--color-gray);
+  margin-top: -0.75rem;
+}
+
+.pricing-card__price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.25rem;
+}
+
+.pricing-card__amount {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.6rem + 1.5vw, 2.75rem);
+  font-weight: 600;
+  color: var(--color-charcoal);
+  letter-spacing: -0.03em;
+}
+
+.pricing-card__period {
+  font-size: var(--text-sm);
+  color: var(--color-gray-light);
+}
+
+.pricing-card__features {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  flex: 1;
+}
+
+.pricing-card__feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: var(--text-sm);
+  color: var(--color-ink);
+  line-height: 1.4;
+}
+
+.pricing-card__feature-icon {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background: rgba(255, 214, 229, 0.65);
+  display: grid;
+  place-items: center;
+  color: var(--color-rose-hot);
+  margin-top: 0.1rem;
+}
+
+.pricing-card__feature-icon svg {
+  width: 0.6rem;
+  height: 0.6rem;
+}
+
+.pricing-card__feature.is-muted {
+  color: var(--color-gray-light);
+}
+
+.pricing-card__feature.is-muted .pricing-card__feature-icon {
+  background: rgba(196, 184, 190, 0.25);
+  color: var(--color-gray-muted);
+}
+
+.pricing-card__cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  width: 100%;
+  min-height: 3.1rem;
+  padding: 0.85rem 1.5rem;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out);
+}
+
+.pricing-card__cta--outline {
+  background: rgba(255, 255, 255, 0.55);
+  border: 1.5px solid rgba(255, 123, 165, 0.45);
+  color: var(--color-ink);
+}
+
+.pricing-card__cta--outline:hover {
+  transform: translate3d(0, -2px, 0);
+  box-shadow: 0 12px 28px rgba(255, 92, 138, 0.14);
+  border-color: var(--color-rose-hot);
+}
+
+.pricing-card__cta--solid {
+  background: var(--gradient-brand);
+  background-size: 200% 200%;
+  color: white;
+  box-shadow: var(--shadow-btn);
+  animation: gradient-shift 6s ease infinite;
+  animation-play-state: paused;
+}
+
+.membership-page.is-in-view .pricing-card__cta--solid {
+  animation-play-state: running;
+}
+
+.pricing-card__cta--solid:hover {
+  transform: translate3d(0, -3px, 0);
+  box-shadow: 0 16px 40px rgba(255, 92, 138, 0.42);
+}
+
+/* ---------- Benefits ---------- */
+.membership-benefits__header {
+  text-align: center;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.membership-benefits__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.3rem + 1.5vw, 2.5rem);
+  font-weight: 600;
+  color: var(--color-charcoal);
+  margin-bottom: var(--space-3);
+}
+
+.membership-benefits__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.benefit-card {
+  padding: clamp(1.5rem, 2.5vw, 2rem);
+  border-radius: 1.5rem;
+  background: rgba(255, 255, 255, 0.58);
+  backdrop-filter: blur(var(--blur-md));
+  -webkit-backdrop-filter: blur(var(--blur-md));
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: var(--shadow-soft);
+  text-align: center;
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition:
+    opacity 0.5s var(--ease-out),
+    transform 0.5s var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out);
+}
+
+.membership-page.is-revealed .benefit-card {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.membership-page.is-revealed .benefit-card:nth-child(1) { transition-delay: 80ms; }
+.membership-page.is-revealed .benefit-card:nth-child(2) { transition-delay: 160ms; }
+.membership-page.is-revealed .benefit-card:nth-child(3) { transition-delay: 240ms; }
+.membership-page.is-revealed .benefit-card:nth-child(4) { transition-delay: 320ms; }
+.membership-page.is-revealed .benefit-card:nth-child(5) { transition-delay: 400ms; }
+.membership-page.is-revealed .benefit-card:nth-child(6) { transition-delay: 480ms; }
+
+.benefit-card:hover {
+  transform: translate3d(0, -6px, 0);
+  box-shadow: var(--shadow-float);
+}
+
+.benefit-card__icon {
+  width: 3rem;
+  height: 3rem;
+  margin: 0 auto var(--space-4);
+  border-radius: 50%;
+  background: var(--gradient-brand);
+  display: grid;
+  place-items: center;
+  color: white;
+  box-shadow: var(--shadow-btn);
+}
+
+.benefit-card__icon svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: currentColor;
+}
+
+.benefit-card__title {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--color-charcoal);
+  margin-bottom: 0.35rem;
+}
+
+.benefit-card__desc {
+  font-size: var(--text-sm);
+  color: var(--color-gray);
+  line-height: 1.55;
+}
+
+/* ---------- Why upgrade ---------- */
+.membership-why {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: center;
+}
+
+.membership-why__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.3rem + 1.2vw, 2.35rem);
+  font-weight: 600;
+  color: var(--color-charcoal);
+  margin-bottom: var(--space-4);
+}
+
+.membership-why__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.membership-why__item {
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-start;
+}
+
+.membership-why__num {
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: rgba(255, 214, 229, 0.65);
+  display: grid;
+  place-items: center;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--color-rose-hot);
+}
+
+.membership-why__item-title {
+  font-weight: 700;
+  font-size: var(--text-sm);
+  color: var(--color-charcoal);
+  margin-bottom: 0.2rem;
+}
+
+.membership-why__item-desc {
+  font-size: var(--text-sm);
+  color: var(--color-gray);
+  line-height: 1.55;
+}
+
+.membership-why__visual {
+  position: relative;
+  aspect-ratio: 1;
+  max-width: 380px;
+  margin-inline: auto;
+  border-radius: 2rem;
+  padding: 2px;
+  background: var(--gradient-border);
+  box-shadow: var(--shadow-card);
+}
+
+.membership-why__visual-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: calc(2rem - 2px);
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(var(--blur-lg));
+  -webkit-backdrop-filter: blur(var(--blur-lg));
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  text-align: center;
+}
+
+.membership-why__stat {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+  font-weight: 600;
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.membership-why__stat-label {
+  font-size: var(--text-sm);
+  color: var(--color-gray);
+  margin-top: 0.35rem;
+}
+
+/* ---------- Testimonials strip ---------- */
+.membership-testimonials {
+  text-align: center;
+}
+
+.membership-testimonials__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  font-weight: 600;
+  color: var(--color-charcoal);
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.membership-testimonials__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.membership-testimonial {
+  padding: clamp(1.25rem, 2vw, 1.75rem);
+  border-radius: 1.5rem;
+  background: rgba(255, 255, 255, 0.58);
+  backdrop-filter: blur(var(--blur-md));
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  text-align: left;
+}
+
+.membership-testimonial__quote {
+  font-size: var(--text-sm);
+  line-height: 1.65;
+  color: var(--color-gray);
+  font-style: italic;
+  margin-bottom: var(--space-4);
+}
+
+.membership-testimonial__author {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--color-charcoal);
+}
+
+.membership-testimonial__plan {
+  font-size: var(--text-xs);
+  color: var(--color-rose-hot);
+  margin-top: 0.15rem;
+}
+
+/* ---------- Membership FAQ compact ---------- */
+.membership-faq__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  max-width: 640px;
+  margin-inline: auto;
+}
+
+.membership-faq__item {
+  padding: 1rem 1.25rem;
+  border-radius: 1.25rem;
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(var(--blur-sm));
+  border: 1px solid rgba(255, 255, 255, 0.75);
+}
+
+.membership-faq__q {
+  font-weight: 600;
+  font-size: var(--text-sm);
+  color: var(--color-charcoal);
+  margin-bottom: 0.35rem;
+}
+
+.membership-faq__a {
+  font-size: var(--text-sm);
+  color: var(--color-gray);
+  line-height: 1.6;
+}
+
+/* ---------- Premium CTA banner ---------- */
+.premium-cta {
+  position: relative;
+  margin: clamp(2rem, 4vw, 3rem) auto 0;
+  padding: clamp(2.5rem, 5vw, 4rem);
+  border-radius: 2.25rem;
+  text-align: center;
+  overflow: hidden;
+  background: var(--gradient-brand);
+  background-size: 200% 200%;
+  animation: gradient-shift 8s ease infinite;
+  animation-play-state: paused;
+  box-shadow: 0 24px 60px rgba(255, 92, 138, 0.35);
+}
+
+.premium-cta .animated-btn {
+  margin-inline: auto;
+}
+
+.membership-page.is-in-view .premium-cta {
+  animation-play-state: running;
+}
+
+.premium-cta__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.3rem + 1.5vw, 2.5rem);
+  font-weight: 600;
+  color: white;
+  margin-bottom: var(--space-3);
+}
+
+.premium-cta__desc {
+  font-size: var(--text-md);
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 36ch;
+  margin: 0 auto var(--space-6);
+  line-height: 1.6;
+}
+
+/* removed legacy premium-cta__btn — use .animated-btn */
+
+/* ---------- Animated button ---------- */
+.animated-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.9rem 1.75rem;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  overflow: hidden;
+  transition: transform var(--duration-base) var(--ease-out);
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.animated-btn--light {
+  background: white;
+  color: var(--color-rose-hot);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+}
+
+.animated-btn--solid {
+  background: var(--gradient-brand);
+  background-size: 200% 200%;
+  color: white;
+  box-shadow: var(--shadow-btn);
+  animation: gradient-shift 6s ease infinite;
+}
+
+.animated-btn__shimmer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+  transform: translate3d(-100%, 0, 0);
+  animation: btn-shimmer 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes btn-shimmer {
+  0%,
+  100% {
+    transform: translate3d(-100%, 0, 0);
+  }
+  50% {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+/* ---------- Compare table ---------- */
+.compare-section__label {
+  margin-bottom: var(--space-2);
+}
+
+.compare-section__desc {
+  max-width: 42ch;
+}
+
+.compare-table-wrap {
+  width: 100%;
+  max-width: 900px;
+  margin-inline: auto;
+}
+
+.compare-table__shell {
+  position: relative;
+  padding: 2px;
+  border-radius: 2.25rem;
+  background: var(--gradient-border);
+  box-shadow: var(--shadow-card);
+}
+
+.compare-table__glow {
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 92, 138, 0.1) 0%, transparent 70%);
+  pointer-events: none;
+  animation: glow-breathe 6s ease-in-out infinite;
+  animation-play-state: paused;
+}
+
+.membership-page.is-in-view .compare-table__glow {
+  animation-play-state: running;
+}
+
+.compare-table__scroll {
+  border-radius: calc(2.25rem - 2px);
+  overflow: auto;
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(var(--blur-lg));
+  -webkit-backdrop-filter: blur(var(--blur-lg));
+  border: 1px solid rgba(255, 255, 255, 0.78);
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 560px;
+}
+
+.compare-table__head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: rgba(255, 247, 249, 0.92);
+  backdrop-filter: blur(var(--blur-md));
+  -webkit-backdrop-filter: blur(var(--blur-md));
+}
+
+.compare-table__th {
+  padding: 1.15rem 1.25rem;
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--color-charcoal);
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 214, 229, 0.65);
+}
+
+.compare-table__th--feature {
+  text-align: left;
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-gray);
+}
+
+.compare-table__th--premium {
+  color: var(--color-rose-hot);
+}
+
+.compare-table__star {
+  display: inline-block;
+  margin-left: 0.25rem;
+  font-size: 0.75rem;
+  color: var(--color-coral);
+}
+
+.compare-row {
+  transition:
+    transform var(--duration-base) var(--ease-out),
+    background var(--duration-base) var(--ease-soft);
+}
+
+.compare-row__feature {
+  padding: 1rem 1.25rem;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-ink);
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 214, 229, 0.4);
+}
+
+.compare-row__cell {
+  padding: 1rem 1.25rem;
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 214, 229, 0.4);
+}
+
+.compare-row__cell--premium {
+  background: rgba(255, 232, 239, 0.25);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .compare-row:hover {
+    transform: translate3d(4px, 0, 0);
+    background: rgba(255, 232, 239, 0.35);
+  }
+
+  .compare-row:hover .compare-cell--yes {
+    animation: icon-bounce 0.5s var(--ease-out);
+  }
+}
+
+.compare-cell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.5rem;
+}
+
+.compare-cell--yes {
+  width: 1.65rem;
+  height: 1.65rem;
+  border-radius: 50%;
+  background: rgba(255, 214, 229, 0.65);
+  color: var(--color-rose-hot);
+}
+
+.compare-cell--yes svg {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.compare-cell--no {
+  color: var(--color-gray-muted);
+  font-weight: 500;
+}
+
+.compare-cell--text {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-gray);
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes pricing-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .pricing-grid {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+    margin-inline: auto;
+  }
+
+  .pricing-card--featured {
+    order: -1;
+  }
+
+  .membership-benefits__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .membership-why {
+    grid-template-columns: 1fr;
+  }
+
+  .membership-testimonials__grid {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .membership-benefits__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pricing-card__shell {
+    animation: none;
+  }
+
+  .membership-page__particle:nth-child(n + 5),
+  .membership-page__sparkle:nth-child(n + 3) {
+    display: none;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .pricing-card__tilt-inner {
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pricing-card,
+  .benefit-card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .pricing-card__shell,
+  .membership-page__blob,
+  .membership-page__particle,
+  .membership-page__sparkle,
+  .premium-cta,
+  .pricing-card__cta--solid {
+    animation: none !important;
+  }
+
+  .pricing-toggle__indicator {
+    transition: none;
+  }
+}
